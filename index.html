@@ -487,14 +487,29 @@
     100% { transform: rotate(0deg); }
   }
 
+  .urgency-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .urgency-label {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
   .urgency-timer {
     font-size: 20px;
     font-weight: 800;
     letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
   }
 
   /* empurra o conteúdo para não ficar atrás da barra */
-  body { padding-top: 46px; }
+  body { padding-top: 64px; }
 
   .cf-reflection {
     position: absolute;
@@ -517,8 +532,10 @@
 <!-- ═══════════════════════════════════ -->
 <div class="urgency-bar">
   <span class="urgency-clock">⏰</span>
-  <span>VAGAS GRATUITAS EXPIRAM EM</span>
-  <span class="urgency-timer" id="urgency-timer">09:59</span>
+  <div class="urgency-info">
+    <span class="urgency-label">Resultado iPhone 18 Pro Max 03/11 20 horas</span>
+    <span class="urgency-timer" id="urgency-timer">--d 00:00:00</span>
+  </div>
 </div>
 
 <div class="page-wrapper">
@@ -721,17 +738,22 @@
     resetTimer();
   })();
 
-  // Timer de urgência — 9 min 59 s, para em 00:00
+  // Contagem regressiva até o resultado — 03/11 às 20h (horário de Brasília)
   (function() {
-    let total = 9 * 60 + 59;
+    const target = new Date('2026-11-03T20:00:00-03:00').getTime();
     const el = document.getElementById('urgency-timer');
-    const tick = setInterval(() => {
-      if (total <= 0) { clearInterval(tick); el.textContent = '00:00'; return; }
-      total--;
-      const m = String(Math.floor(total / 60)).padStart(2, '0');
-      const s = String(total % 60).padStart(2, '0');
-      el.textContent = m + ':' + s;
-    }, 1000);
+    const pad = n => String(n).padStart(2, '0');
+    function update() {
+      let total = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const d = Math.floor(total / 86400);
+      const h = Math.floor(total % 86400 / 3600);
+      const m = Math.floor(total % 3600 / 60);
+      const s = total % 60;
+      el.textContent = d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+      if (total <= 0) clearInterval(tick);
+    }
+    const tick = setInterval(update, 1000);
+    update();
   })();
 
   const style = document.createElement('style');
