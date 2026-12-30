@@ -463,8 +463,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    padding: 10px 16px;
+    gap: 8px;
+    padding: 10px 12px;
     font-family: 'Cabinet Grotesk', sans-serif;
     font-size: 15px;
     font-weight: 700;
@@ -487,29 +487,34 @@
     100% { transform: rotate(0deg); }
   }
 
-  .urgency-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    line-height: 1.2;
-    text-align: center;
-  }
-
   .urgency-label {
-    font-size: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
     white-space: nowrap;
   }
 
   .urgency-timer {
-    font-size: 20px;
+    font-size: 15px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     font-variant-numeric: tabular-nums;
     text-transform: none;
+    white-space: nowrap;
+    background: var(--black);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    animation: timerPulse 1s ease-in-out infinite;
+  }
+
+  @keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.06); }
   }
 
   /* empurra o conteúdo para não ficar atrás da barra */
-  body { padding-top: 64px; }
+  body { padding-top: 50px; }
 
   .cf-reflection {
     position: absolute;
@@ -532,10 +537,8 @@
 <!-- ═══════════════════════════════════ -->
 <div class="urgency-bar">
   <span class="urgency-clock">⏰</span>
-  <div class="urgency-info">
-    <span class="urgency-label">Resultado iPhone 18 Pro Max 03/11 20 horas</span>
-    <span class="urgency-timer" id="urgency-timer">--d 00:00:00</span>
-  </div>
+  <span class="urgency-label">Resultado Biz 125</span>
+  <span class="urgency-timer" id="urgency-timer">--d 00:00:00</span>
 </div>
 
 <div class="page-wrapper">
@@ -549,7 +552,7 @@
     <div class="banner-img-wrap">
       <div class="video-wrap">
         <iframe
-          src="https://www.youtube.com/embed/BfDP9rv7uX8?autoplay=1&mute=1&loop=1&playlist=BfDP9rv7uX8&controls=1&rel=0&playsinline=1"
+          src="https://www.youtube.com/embed/3FcDlCjf9hU?autoplay=1&mute=1&loop=1&playlist=3FcDlCjf9hU&controls=1&rel=0&playsinline=1"
           allow="autoplay; encrypted-media"
           allowfullscreen
           loading="eager">
@@ -567,9 +570,9 @@
     <div class="cta-card">
       <p class="cta-text">Entre no grupo e</p>
       <p class="cta-text-green">CONCORRA</p>
-      <p class="cta-text-green2">A UM <span class="highlight-iphone">IPHONE 18 PROMAX</span>, RESULTADO 03/11 👇</p>
+      <p class="cta-text-green2">A UMA <span class="highlight-iphone">MOTO BIZ 125</span>, RESULTADO 08/01 👇</p>
 
-        <a href="https://chat.whatsapp.com/KBZPQJvrmMYKg7yo15dh7j" class="cta-btn">🍀 ENTRAR NO GRUPO VIP</a>
+        <a href="https://chat.whatsapp.com/DIhFbiea5oTDPsKqF6TNlo" class="cta-btn">🍀 ENTRAR NO GRUPO VIP</a>
 
       <div class="stars">
         <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
@@ -644,7 +647,7 @@
     <p class="cta-footer" style="margin-top: 24px;">VOCÊ PODE SER O PRÓXIMO 👇🏼</p>
 
     <div style="padding: 32px 24px 0;">
-      <a href="https://chat.whatsapp.com/KBZPQJvrmMYKg7yo15dh7j" class="cta-btn">🍀 QUERO ENTRAR AGORA</a>
+      <a href="https://chat.whatsapp.com/DIhFbiea5oTDPsKqF6TNlo" class="cta-btn">🍀 QUERO ENTRAR AGORA</a>
     </div>
   </section>
 
@@ -738,9 +741,9 @@
     resetTimer();
   })();
 
-  // Contagem regressiva até o resultado — 03/11 às 20h (horário de Brasília)
+  // Contagem regressiva até o resultado — 08/01/2027 às 22h (horário de Brasília)
   (function() {
-    const target = new Date('2026-11-03T20:00:00-03:00').getTime();
+    const target = new Date('2027-01-08T22:00:00-03:00').getTime();
     const el = document.getElementById('urgency-timer');
     const pad = n => String(n).padStart(2, '0');
     function update() {
